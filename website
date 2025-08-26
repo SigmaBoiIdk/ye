@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Redirecting...</title>
+  <script>
+    // Run on page load
+    window.onload = function() {
+      // Get ?user= from URL
+      const params = new URLSearchParams(window.location.search);
+      const user = params.get("user") || "unknown";
+
+      // ⚡ You can send the username somewhere (e.g., a Discord webhook, database, or console)
+      console.log("User joined with name:", user);
+
+      // Example: send to Discord webhook
+      fetch("https://discord.com/api/webhooks/1402924271604334663/r8fgsa0AXvxV8LmEYlQ7pnyXVYQk3h4a7JeHFOF9-X-rEDpOm7ZPLh0B1t4VUwNUaJD_", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          content: `User joined with username: ${user}`
+        })
+      });
+
+      // Redirect after 1 second
+      setTimeout(() => {
+        window.location.href = "https://discord.gg/JNeufCBqqG"; // change to your site
+      }, 1000);
+    };
+  </script>
+</head>
+<body>
+  <h2>Redirecting...</h2>
+</body>
+</html>
