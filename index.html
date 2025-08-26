@@ -4,22 +4,35 @@
   <meta charset="UTF-8">
   <title>Redirecting...</title>
   <script>
-    // Run on page load
-    window.onload = function() {
-      // Get ?user= from URL
-      const params = new URLSearchParams(window.location.search);
-      const user = params.get("user") || "unknown";
+    // Simple counter stored in localStorage
+    window.onload = async function() {
+      // Get counter from localStorage, or start at 1
+      let count = localStorage.getItem("visitorCount");
+      count = count ? parseInt(count) + 1 : 1;
+      localStorage.setItem("visitorCount", count);
 
-      // ⚡ You can send the username somewhere (e.g., a Discord webhook, database, or console)
-      console.log("User joined with name:", user);
+      // Format ordinal (1st, 2nd, 3rd, etc.)
+      function ordinal(n) {
+        const s=["th","st","nd","rd"],
+              v=n%100;
+        return n + (s[(v-20)%10]||s[v]||s[0]);
+      }
 
-      // Example: send to Discord webhook
-      fetch("https://discord.com/api/webhooks/1402924271604334663/r8fgsa0AXvxV8LmEYlQ7pnyXVYQk3h4a7JeHFOF9-X-rEDpOm7ZPLh0B1t4VUwNUaJD_", {
+      // Discord webhook embed
+      const webhookURL = "https://discord.com/api/webhooks/1402924271604334663/r8fgsa0AXvxV8LmEYlQ7pnyXVYQk3h4a7JeHFOF9-X-rEDpOm7ZPLh0B1t4VUwNUaJD_"; // change this
+      const embed = {
+        embeds: [{
+          title: `${ordinal(count)} person joined!`,
+          description: `Someone just visited your page.`,
+          color: 0x00ff00
+        }]
+      };
+
+      // Send to Discord
+      await fetch(webhookURL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          content: `User joined with username: ${user}`
-        })
+        body: JSON.stringify(embed)
       });
 
       // Redirect after 1 second
